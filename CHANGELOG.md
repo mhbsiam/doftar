@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.3 — 2026-11-18
+## 1.0.3 — 2026-12-04
 
 - A preview version of Doftar for Linux is available. It runs on Ubuntu 24.04 and later (x86_64), as a .deb and an AppImage. [LINUX.md](docs/LINUX.md) tells what works.
 - Split view opens and closes with a fold animation.
@@ -12,6 +12,7 @@
 - Column names in data tables align with their columns.
 - Doftar uses a zlib version with a security fix (RUSTSEC-2026-0544).
 - Doftar uses cookie, url and parquet versions with security fixes (RUSTSEC-2026-0594, RUSTSEC-2026-0592, RUSTSEC-2026-0595).
+- Doftar uses calamine, arrow and rustix versions with security fixes (RUSTSEC-2026-0628, RUSTSEC-2026-0442, RUSTSEC-2026-0486).
 - Check for updates (in the Options menu) opens the latest release.
 - In the preview pane, the other sheets and tables of Excel and SQLite files open.
 - After you move files to the Trash or delete them, they are not on the clipboard or in Paste from History.
@@ -43,6 +44,8 @@ The Linux app has the features of the Mac app, except Quick Look, Share, Uninsta
   every opened terminal is reaped instead of left as a zombie.
 - The Trash row's context menu no longer races the folder load at startup.
 - Help describes the Linux app and shows Linux shortcuts (Ctrl, Alt).
+- On the NVIDIA driver, the window no longer goes black when a page
+  scrolls: the web process paints on the CPU instead of the GPU.
 
 ## 1.0.2 — 2026-11-13
 
