@@ -213,7 +213,26 @@ fn own_page(url: &tauri::Url, dev: Option<&tauri::Url>) -> bool {
         || dev.is_some_and(|d| d.origin() == url.origin())
 }
 
+/// On the NVIDIA driver, WebKitGTK's web process crashes while a page scrolls and the window goes black.
+/// Its GPU painting thread crashes inside the driver, and its scrolling thread crashes when another app
+/// has taken the GPU memory. Painting on the CPU without compositing keeps the web process off the GPU.
+/// A variable the user has already set is left alone.
+/// Runs before any thread starts, because setting the environment is not thread-safe.
+#[cfg(target_os = "linux")]
+fn avoid_nvidia_crash() {
+    if !std::path::Path::new("/proc/driver/nvidia/version").exists() {
+        return;
+    }
+    for var in ["WEBKIT_SKIA_ENABLE_CPU_RENDERING", "WEBKIT_DISABLE_COMPOSITING_MODE"] {
+        if std::env::var_os(var).is_none() {
+            std::env::set_var(var, "1");
+        }
+    }
+}
+
 fn main() {
+    #[cfg(target_os = "linux")]
+    avoid_nvidia_crash();
     // Run first. This process and its children get no IP sockets.
     if let Err(e) = netguard::install() {
         eprintln!("Doftar: network guard not applied: {e}");

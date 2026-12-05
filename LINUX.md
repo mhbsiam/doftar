@@ -99,6 +99,15 @@ A port of Doftar (macOS) to Linux, targeting Ubuntu 24.04+. It builds a
   with the same curves, and theme changes cross-fade (`src/util/transition.ts`)
 - Trash honors `$XDG_DATA_HOME` end to end: the sidebar, Put Back and
   `isInTrash` all follow the folder the backend reports
+- NVIDIA driver: the web process can crash while a page scrolls, and the
+  window goes black. Seen on the Disk page with driver 595: the GPU
+  painting thread (`SkiaGPUWorker`) crashes inside `libnvidia-eglcore`, and
+  the scrolling thread (`Core: Scrolling`) crashes when another app has
+  filled the GPU memory. When `/proc/driver/nvidia/version` exists,
+  `main()` sets `WEBKIT_SKIA_ENABLE_CPU_RENDERING=1` and
+  `WEBKIT_DISABLE_COMPOSITING_MODE=1`, so the web process paints on the
+  CPU and uses no GPU. Scrolling and animations cost more CPU. Either
+  variable is left alone if already set.
 
 ## Removed (macOS features with no Linux equivalent)
 
