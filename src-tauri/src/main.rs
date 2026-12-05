@@ -34,7 +34,7 @@ mod proc;
 mod store;
 mod tags;
 // macOS bundle uninstall, native Quick Look and the share sheet have no Linux
-// equivalent (see LINUX.md). The modules stay for macOS builds of this tree.
+// equivalent (see docs/LINUX.md). The modules stay for macOS builds of this tree.
 #[cfg(target_os = "macos")]
 mod uninstall;
 mod props;

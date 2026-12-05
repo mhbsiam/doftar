@@ -250,7 +250,7 @@ pub fn eject_volume(
     crate::watcher::begin_eject(trimmed);
     crate::watcher::release_under(&state, trimmed);
     // An open Quick Look preview of a file on the volume keeps it busy. macOS only;
-    // Linux has no Quick Look panel (see LINUX.md).
+    // Linux has no Quick Look panel (see docs/LINUX.md).
     #[cfg(target_os = "macos")]
     crate::quicklook::quicklook_close();
     // The system tools want the on-disk bytes; decode the bridge string once.

@@ -38,7 +38,7 @@ jobs:
           workspaces: src-tauri
 
       - name: Install Linux build dependencies
-        # The list in LINUX.md, plus the tools the archive code and its tests run:
+        # The list in docs/LINUX.md, plus the tools the archive code and its tests run:
         # zip and unzip, and bsdtar (libarchive-tools) for 7z, RAR and ISO.
         if: runner.os == 'Linux'
         run: |

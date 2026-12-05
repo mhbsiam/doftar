@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build a GTK/WebKit "sysroot" under ~/doftar-sysroot without sudo, so
 # `cargo`/`tauri build` can resolve pkg-config deps and link.
-# Prefer `sudo apt install ...-dev` when you can; see LINUX.md.
+# Prefer `sudo apt install ...-dev` when you can; see docs/LINUX.md.
 set -euo pipefail
 
 ROOT="$HOME/doftar-sysroot"
@@ -43,4 +43,4 @@ done
 
 pkg-config --exists gtk+-3.0 webkit2gtk-4.1 javascriptcoregtk-4.1 \
   libsoup-3.0 ayatana-appindicator3-0.1 dbus-1
-echo "sysroot ready at $ROOT — export the vars shown in LINUX.md"
+echo "sysroot ready at $ROOT — export the vars shown in docs/LINUX.md"
