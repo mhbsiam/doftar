@@ -789,7 +789,8 @@ mod tests {
         let cat = |k: &str| r.categories.iter().find(|c| c.key == k).map(|c| c.bytes).unwrap_or(0);
         assert!(cat("apps") >= 300_000);
         assert!(cat("archives") >= 100_000 && cat("archives") < 200_000, "hard link counted once");
-        assert_eq!(r.folders[0].name, "Tool.app");
+        // With the zip counted in media/, that folder outgrows the app bundle.
+        assert_eq!(r.folders[0].name, if root_zip_counted { "Tool.app" } else { "media" });
         let loose_row = r.folders.iter().any(|f| !f.is_dir && f.bytes >= 100_000);
         assert_eq!(loose_row, root_zip_counted, "loose files get a row when they hold bytes");
 
