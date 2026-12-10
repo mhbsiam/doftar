@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.3 — 2026-12-04
+## 1.0.3 — 2026-12-10
 
-- A preview version of Doftar for Linux is available. It runs on Ubuntu 24.04 and later (x86_64), as a .deb and an AppImage. [LINUX.md](docs/LINUX.md) tells what works.
+- A preview version of Doftar for Linux is available. It runs on Ubuntu 24.04 and later (x86_64), as a .deb. [LINUX.md](docs/LINUX.md) tells what works.
 - Split view opens and closes with a fold animation.
 - If the screen does not have sufficient space, the left pane becomes narrower.
 - A Select by Pattern button (*) is adjacent to the command palette.

@@ -1,7 +1,7 @@
 # Doftar on Linux
 
 A port of Doftar (macOS) to Linux, targeting Ubuntu 24.04+. It builds a
-`.deb` (and AppImage) through Tauri + WebKitGTK.
+`.deb` through Tauri + WebKitGTK.
 
 ## Build
 
@@ -41,7 +41,7 @@ A port of Doftar (macOS) to Linux, targeting Ubuntu 24.04+. It builds a
 4. Build and bundle:
 
    ```bash
-   npx tauri build --bundles deb        # or: --bundles appimage, or omit for both
+   npx tauri build --bundles deb
    ```
 
    Output lands in `src-tauri/target/release/bundle/`.

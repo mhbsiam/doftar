@@ -79,20 +79,13 @@ Doftar for Linux is a preview. It runs on Ubuntu 24.04 and later (x86_64).
 Most features work, but it has had less testing than the Mac app.
 [LINUX.md](docs/LINUX.md) lists what works, what is different, and how to build it from source.
 
-1. Download the `.deb` (or the `.AppImage`) from **Assets** on the
+1. Download the `.deb` from **Assets** on the
    **[latest release](https://github.com/mhbsiam/doftar/releases/latest)**.
 2. Install the .deb. In the folder you saved it to, run `sudo apt install ./`
    followed by its file name, for example:
 
    ```sh
    sudo apt install ./Doftar_1.0.3_amd64.deb
-   ```
-
-   Or make the AppImage executable and open it. The AppImage needs FUSE 2,
-   which Ubuntu 24.04 doesn't install by default:
-
-   ```sh
-   sudo apt install libfuse2t64
    ```
 
 Please report problems in [Issues](https://github.com/mhbsiam/doftar/issues).
