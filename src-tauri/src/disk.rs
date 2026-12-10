@@ -780,13 +780,18 @@ mod tests {
         assert!(r.top_files.iter().all(|f| f.size < 400_000), "nothing under them is counted");
         assert_eq!(r.total_files, 5, "symlink skipped, hard link still a file");
         let names: Vec<_> = r.top_files.iter().map(|f| f.name.as_str()).collect();
-        assert_eq!(names, ["big.mov", "loose.zip", "pic.png"], "app bundle contents are not listed");
+        // The hard link counts under whichever name the scan reaches first, and
+        // directory order is not fixed (ext4 lists by hash).
+        let root_zip_counted = names.get(1) == Some(&"loose.zip");
+        let zip = if root_zip_counted { "loose.zip" } else { "link.zip" };
+        assert_eq!(names, ["big.mov", zip, "pic.png"], "app bundle contents are not listed");
         assert_eq!(r.top_files[0].category, "video");
         let cat = |k: &str| r.categories.iter().find(|c| c.key == k).map(|c| c.bytes).unwrap_or(0);
         assert!(cat("apps") >= 300_000);
         assert!(cat("archives") >= 100_000 && cat("archives") < 200_000, "hard link counted once");
         assert_eq!(r.folders[0].name, "Tool.app");
-        assert!(r.folders.iter().any(|f| !f.is_dir && f.bytes >= 100_000));
+        let loose_row = r.folders.iter().any(|f| !f.is_dir && f.bytes >= 100_000);
+        assert_eq!(loose_row, root_zip_counted, "loose files get a row when they hold bytes");
 
         assert_eq!(tree.nodes[0].bytes, r.total_bytes, "the map adds up to the scan");
         let root = base.to_string_lossy().into_owned();
