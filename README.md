@@ -33,7 +33,7 @@ else installed.
 
 ## Install
 
-1. Download `doftar_v<version>_stable_macos.dmg` from **Assets** on the
+1. Download `doftar_v<version>_stable_macos_arm64.dmg` from **Assets** on the
    **[latest release](https://github.com/mhbsiam/doftar/releases/latest)**.
 2. Open the DMG and drag **Doftar** onto **Applications**.
 3. Open Doftar. It isn't notarized yet, so macOS says it can't verify it.
@@ -68,9 +68,9 @@ For safety and good practice, to avoid installing a damaged or altered package, 
 download first. Find the `SHA256SUMS` file from the same Github release page, and run:
 
 ```sh
-shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c SHA256SUMS --ignore-missing
 # Optional, with the GitHub CLI: check the build provenance
-gh attestation verify doftar_v<version>_stable_macos.dmg --repo mhbsiam/doftar
+gh attestation verify doftar_v<version>_stable_macos_arm64.dmg --repo mhbsiam/doftar
 ```
 
 ### Linux (preview)
@@ -85,7 +85,7 @@ Most features work, but it has had less testing than the Mac app.
    followed by its file name, for example:
 
    ```sh
-   sudo apt install ./Doftar_1.0.3_amd64.deb
+   sudo apt install ./Doftar_1.0.3_preview_linux_amd64.deb
    ```
 
 Please report problems in [Issues](https://github.com/mhbsiam/doftar/issues).
