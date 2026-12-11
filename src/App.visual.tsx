@@ -141,3 +141,31 @@ test("Escape cancels a pending cut first, then leaves split view keeping the foc
   expect(usePanes.getState().split).toBe(false);
   expect(paneStore(0).getState().activeId).toBe(rightTab);
 });
+
+test("sidebar resizing keeps split listings balanced and remembers the width", async () => {
+  usePanes.setState({ split: true, focused: 0 });
+  const original = useSettings.getState().navWidth;
+  ({ unmount } = await mount(<App />, 1200));
+  try {
+    const handle = document.querySelector<HTMLElement>('.pane[data-pane="0"] .nav-resizer')!;
+    const before = rightNav();
+    handle.setPointerCapture = () => {};
+    handle.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, clientX: 200 }));
+    handle.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: 170 }));
+    await settle();
+    expect(rightNav()).toBeCloseTo(before - 30, 0);
+    handle.dispatchEvent(new PointerEvent("lostpointercapture", { bubbles: true }));
+    await settle();
+    expect(rightNav()).toBeCloseTo(before - 30, 0);
+    handle.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await settle(700);
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await settle(700);
+    expect(rightNav()).toBeLessThan(before);
+    expect(listing(0)).toBeCloseTo(listing(1), 0);
+    expect(useSettings.getState().navWidth).toBe(original - 1);
+    handle.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await settle(700);
+    expect(rightNav()).toBeCloseTo(before, 0);
+  } finally { useSettings.getState().set({ navWidth: original }); }
+});
