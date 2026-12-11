@@ -42,7 +42,13 @@ export function gridTemplate(cols: ColumnKey[], widths: ColumnWidths): string {
 /** A narrow pane keeps Name, Date modified and Size. */
 export const NARROW_KEEP: ColumnKey[] = ["name", "modified", "size"];
 
-export function narrowTemplate(cols: ColumnKey[]): string {
-  const widths: Record<string, string> = { name: "minmax(10rem, 1fr)", modified: "11.429rem", size: "6.429rem" };
-  return cols.filter((c) => NARROW_KEEP.includes(c)).map((c) => widths[c]).join(" ");
+export function narrowTemplate(cols: ColumnKey[], widths: ColumnWidths = {}): string {
+  const defaults: ColumnWidths = { name: 10, modified: 11.429, size: 6.429 };
+  const visible = cols.filter((c) => NARROW_KEEP.includes(c));
+  return visible.map((key, i) => {
+    const w = `${Math.max(MIN_WIDTH, widths[key] ?? defaults[key]!)}rem`;
+    if (key === "name" && widths.name === undefined) return `minmax(${w}, 1fr)`;
+    if (widths.name !== undefined && widths[key] === undefined && i === visible.length - 1 && visible.length > 1) return `minmax(${w}, 1fr)`;
+    return w;
+  }).join(" ");
 }

@@ -16,3 +16,10 @@ describe("list columns", () => {
     expect(narrowTemplate(["name", "modified", "type", "size", "tags"])).toBe("minmax(10rem, 1fr) 11.429rem 6.429rem");
   });
 });
+
+it("honors resized visible columns in narrow panes", () => {
+  const cols = shownColumns(["modified", "type", "size"]);
+  expect(narrowTemplate(cols, { modified: 9, type: 30 })).toBe("minmax(10rem, 1fr) 9rem 6.429rem");
+  expect(narrowTemplate(cols, { name: 14, size: 2 })).toBe("14rem 11.429rem 4rem");
+  expect(narrowTemplate(cols, { name: 14 })).toBe("14rem 11.429rem minmax(6.429rem, 1fr)");
+});
