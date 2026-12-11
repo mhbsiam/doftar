@@ -549,7 +549,7 @@ body > .fui-FluentProvider {
   flex-basis: var(--preview-w);
 }
 .app.split:has(> .pane > .main > .preview-slot:not(.closed)) > .pane:has(> .main > .navpane-slot:not(.closed)) {
-  flex-basis: 16.429rem;
+  flex-basis: var(--nav-effective);
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Same timing as .preview-slot, so the seam moves with the bar. */
@@ -580,11 +580,7 @@ body > .fui-FluentProvider {
 .app.split .pane.focused .content-frame::after {
   opacity: 1;
 }
-@media (max-width: 1180px) {
-  .app.split .navpane {
-    width: 12.857rem;
-  }
-}
+
 .prop-row span:not(.prop-label),
 .dialog-body,
 .empty-state p,
@@ -1359,9 +1355,10 @@ body .new-btn:active {
   border-bottom: 1px solid var(--border);
 }
 .navpane-slot {
+  position: relative;
   flex: none;
   display: flex;
-  width: 16.429rem;
+  width: var(--nav-effective);
   overflow: hidden;
   transition: width var(--dur-slow) var(--ease-out);
 }
@@ -1385,7 +1382,7 @@ body .new-btn:active {
 }
 .navpane {
   position: relative;
-  width: 16.429rem;
+  width: var(--nav-effective);
   flex: none;
   overflow-y: auto;
   overflow-x: hidden;
@@ -7846,3 +7843,12 @@ video.pv-picture {
   background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--border-strong) 0);
   box-shadow: 0 0 0 1.5px var(--bg-surface);
 }
+
+/* The navigation width is shared so split listings remain balanced. */
+.app { --nav-effective: min(var(--nav-w, 16.429rem), 40vw); }
+.app.split { --nav-effective: min(var(--nav-w, 16.429rem), 22vw); }
+.nav-resizer { position: absolute; z-index: 2; top: 0; bottom: 0; right: 0; width: 6px; cursor: col-resize; touch-action: none; }
+.nav-resizer::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0; }
+.nav-resizer:hover::after, .nav-resizer:focus-visible::after, .nav-resizing .nav-resizer::after { opacity: 1; }
+.nav-resizing, .nav-resizing * { cursor: col-resize !important; }
+.app.nav-resizing .navpane-slot, .app.nav-resizing.split > .pane { transition: none; }

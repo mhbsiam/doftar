@@ -1,6 +1,6 @@
 import { FolderTreeSlot } from "./components/FolderTree";
 import { PreviewSlot } from "./components/PreviewPane";
-import { useEffect, useLayoutEffect, useRef, type SyntheticEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type SyntheticEvent } from "react";
 import { FluentProvider } from "@fluentui/react-components";
 import { ArrowLeftRegular, ArrowRightRegular } from "@fluentui/react-icons";
 import { fluentTheme } from "./fluentTheme";
@@ -17,6 +17,7 @@ import { useHoverPrefetch } from "./hooks/useHoverPrefetch";
 import { TitleBar } from "./components/TitleBar";
 import { CommandBar } from "./components/CommandBar";
 import { AddressBar } from "./components/AddressBar";
+import { NavResizer } from "./components/NavResizer";
 import { NavPane } from "./components/NavPane";
 import { ContentArea } from "./components/ContentArea";
 import { PaneBoundary } from "./components/PaneBoundary";
@@ -69,6 +70,7 @@ function PaneBody({ pane }: { pane: number }) {
         >
           <PaneBoundary what="the navigation pane">
             <NavPane />
+            {!navClosed && <NavResizer />}
           </PaneBoundary>
         </div>
         {/* The main landmark is also the tab panel. The active tab names it. */}
@@ -97,6 +99,7 @@ function PaneBody({ pane }: { pane: number }) {
 export default function App() {
   const theme = useResolvedTheme();
   const split = usePanes((s) => s.split);
+  const navWidth = useSettings((s) => s.navWidth);
   useShortcuts();
   useMenuEvents();
   useDragDrop();
@@ -136,7 +139,7 @@ export default function App() {
 
   return (
     <FluentProvider theme={fluentTheme(theme, accentColor)}>
-      <div className={`app${split ? " split" : ""}`}>
+      <div className={`app${split ? " split" : ""}`} style={{ "--nav-w": `${navWidth}rem` } as CSSProperties}>
         <Pane pane={0} />
         {split && <Pane pane={1} />}
       </div>
