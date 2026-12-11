@@ -7,7 +7,7 @@ body {
 @media (prefers-color-scheme: dark) {
   html,
   body {
-    background: #2b2f3a;
+    background: #2b2b2b;
   }
 }
 
@@ -116,11 +116,11 @@ body {
 }
 
 [data-theme="dark"] {
-  --bg-window: #2b2f3a;
-  --bg-solid: #2b2f3a;
+  --bg-window: #2b2b2b;
+  --bg-solid: #2b2b2b;
   --layer-alt: rgba(255, 255, 255, 0.0538);
-  --bg-surface: #30343f;
-  --bg-card: #454a57;
+  --bg-surface: #242424;
+  --bg-card: #343434;
   --control-fill: rgba(255, 255, 255, 0.0605);
   --control-fill-hover: rgba(255, 255, 255, 0.0837);
   --control-stroke: rgba(255, 255, 255, 0.12);
@@ -134,8 +134,8 @@ body {
   --accent: #6fc3bb;
   --brand: #6fc3bb;
   --accent-hover: #8ccfc9;
-  --border: #474c59;
-  --border-strong: #535a6a;
+  --border: #404040;
+  --border-strong: #525252;
   --accent-btn: #6fc3bb;
   --accent-btn-hover: #61bdb4;
   --accent-btn-active: #52b7ae;
@@ -145,7 +145,7 @@ body {
   --focus-inner: #000000;
   --text: #ffffff;
   --text-2: #cccccc;
-  --text-3: #9a9fab;
+  --text-3: #a3a3a3;
   --row-hover: rgba(255, 255, 255, 0.0605);
   --danger: #ff99a4;
   --git-modified: #e3b341;
@@ -162,8 +162,8 @@ body {
     0 8px 24px rgba(0, 0, 0, 0.3);
   --shadow-dialog: 0 32px 64px rgba(0, 0, 0, 0.37), 0 2px 21px rgba(0, 0, 0, 0.37);
   --scrim: rgba(0, 0, 0, 0.5);
-  --menu-bg: rgba(52, 56, 68, 0.92);
-  --menu-solid: #343844;
+  --menu-bg: rgba(48, 48, 48, 0.92);
+  --menu-solid: #303030;
 }
 
 /* Linux: WebKitGTK draws a backdrop blur slowly and unevenly, so menus are solid there. */
@@ -171,7 +171,7 @@ body {
   --menu-bg: #fcfcfc;
 }
 :root[data-os="linux"][data-theme="dark"] {
-  --menu-bg: #343844;
+  --menu-bg: #303030;
 }
 :root[data-os="linux"] .fui-MenuPopover,
 :root[data-os="linux"] .ctx-menu {
@@ -5119,9 +5119,9 @@ body .fui-Tooltip {
   --iv-nav-hover: rgba(255, 255, 255, 0.96);
 }
 [data-theme="dark"] {
-  --iv-stage: #1d2027;
-  --iv-nav: rgba(43, 47, 58, 0.82);
-  --iv-nav-hover: rgba(58, 63, 76, 0.96);
+  --iv-stage: #1e1e1e;
+  --iv-nav: rgba(43, 43, 43, 0.82);
+  --iv-nav-hover: rgba(58, 58, 58, 0.96);
 }
 .iv {
   position: fixed;
@@ -5585,11 +5585,11 @@ body .fui-Tooltip {
   --ed-line: rgba(255, 255, 255, 0.04);
   --ed-selection: rgba(111, 195, 187, 0.28);
   --ed-match: rgba(111, 195, 187, 0.14);
-  --md-page: #22252d;
-  --md-code-bg: #1a1d24;
+  --md-page: #222222;
+  --md-code-bg: #1a1a1a;
   --md-inline-code: rgba(255, 255, 255, 0.09);
-  --md-rule: #3a3f4b;
-  --md-row-alt: #262a33;
+  --md-rule: #383838;
+  --md-row-alt: #292929;
   --md-mark-note: #4493f8;
   --md-mark-tip: #3fb950;
   --md-mark-important: #ab7df8;
@@ -6758,7 +6758,7 @@ body .fui-Tooltip {
   background: #e8e8e8;
 }
 [data-theme="dark"] .pv-doc-row {
-  background: #1d2027;
+  background: #1e1e1e;
 }
 .pv-side {
   flex: none;
