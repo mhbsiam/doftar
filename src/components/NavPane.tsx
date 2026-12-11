@@ -437,13 +437,19 @@ export function NavPane() {
         gliderWas.current = null;
         return;
       }
-      const a = nav.getBoundingClientRect();
-      const b = row.getBoundingClientRect();
-      const x = b.left - a.left - nav.clientLeft + nav.scrollLeft;
-      const y = b.top - a.top - nav.clientTop + nav.scrollTop;
+      // The split animation applies perspective transforms to the whole pane.
+      // Measure in the sidebar's layout space, not transformed screen coordinates.
+      let x = 0;
+      let y = 0;
+      let el: HTMLElement | null = row;
+      while (el && el !== nav) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+        el = el.offsetParent as HTMLElement | null;
+      }
       const to = `translate(${x}px, ${y}px)`;
-      const width = `${b.width}px`;
-      const height = `${b.height}px`;
+      const width = `${row.offsetWidth}px`;
+      const height = `${row.offsetHeight}px`;
       gliderWas.current = placeKey;
       // A render that moved nothing does not stop a slide in progress.
       if (

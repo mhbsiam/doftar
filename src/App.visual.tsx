@@ -141,3 +141,20 @@ test("Escape cancels a pending cut first, then leaves split view keeping the foc
   expect(usePanes.getState().split).toBe(false);
   expect(paneStore(0).getState().activeId).toBe(rightTab);
 });
+
+test("sidebar highlight uses local layout coordinates even when a pane folds", async () => {
+  ({ unmount } = await mount(<App />, 1200));
+  const pane = document.querySelector<HTMLElement>('.pane[data-pane="0"]')!;
+  pane.style.transformOrigin = "right center";
+  pane.style.transform = "perspective(800px) rotateY(40deg)";
+  paneStore(0).getState().navigate({ kind: "tags" });
+  await settle(500);
+  const row = pane.querySelector<HTMLElement>(".navrow.selected")!;
+  const glider = pane.querySelector<HTMLElement>(".navglider")!;
+  expect(row).not.toBeNull();
+  pane.style.transform = "none";
+  await settle();
+  expect(glider.getBoundingClientRect().top).toBeCloseTo(row.getBoundingClientRect().top, 0);
+  expect(glider.getBoundingClientRect().left).toBeCloseTo(row.getBoundingClientRect().left, 0);
+  expect(glider.getBoundingClientRect().width).toBeCloseTo(row.getBoundingClientRect().width, 0);
+});
