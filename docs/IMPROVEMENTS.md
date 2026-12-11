@@ -1,8 +1,8 @@
 # Improvement plan: everyday features, safety and polish
 
 Written November 2026 from reading the source, not from running the app.
-Same shape as [HARDENING.md](HARDENING.md): what exists, the gap, the smallest
-fix, the files it touches and how to test it.
+Each item gives what exists, the gap, the smallest fix, the files it touches
+and how to test it.
 
 Sizes: **S** under half a day, **M** one to two days, **L** three or more.
 
