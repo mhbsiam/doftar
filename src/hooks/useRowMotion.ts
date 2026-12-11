@@ -62,7 +62,7 @@ function slotter(grid: boolean, cols: number, width: number, k: number) {
     const row = layout.rows[layout.rowOf[i]];
     if (!row) return { x: 0, y: 0, w: 0, h: 0 };
     if (!grid) {
-      return { x: 0, y: (DETAILS_HEADER + row.top) * k, w: 0, h: DETAILS_ROW * k };
+      return { x: 0, y: (DETAILS_HEADER + row.top) * k, w: 0, h: row.height * k };
     }
     return {
       x: GRID_PAD_X * k + (i - row.start) * (tileW + gap),

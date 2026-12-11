@@ -1,0 +1,24 @@
+import { afterEach, expect, test } from "vitest";
+import { DetailsView } from "./DetailsView";
+import { mount, settle, SPLIT } from "../test/mount";
+import { useSettings } from "../stores/settings";
+import { layoutOf } from "../hooks/useVirtual";
+let unmount = () => {};
+afterEach(() => { unmount(); useSettings.getState().set({ compactList: false }); });
+test("compact rows and virtual geometry stay aligned when density changes", async () => {
+  const entries = Array.from({ length: 100 }, (_, i) => ({ name: "File " + i, path: "/test/" + i, isDir: false, isHidden: false, isSymlink: false, isPackage: false, size: 0, modifiedMs: 0, createdMs: 0, ext: "" }));
+  const noop = () => {};
+  ({ unmount } = await mount(<div className="content" style={{ height: 300 }}><DetailsView entries={entries} groups={null} scope="test" selected={new Set([entries[1].path])} cursor={null} kbd={false} activeIndex={-1} renaming={null} showChecks={true} onCheck={noop} onCheckAll={noop} onRowClick={noop} onRowDoubleClick={noop} onRowContextMenu={noop} onRowMouseDown={noop} onHeaderClick={noop} onKeyDown={noop} onPointerDown={noop} /></div>, SPLIT));
+  const table = document.querySelector<HTMLElement>(".dtable")!;
+  const row = () => table.querySelector(".drow")!.getBoundingClientRect().height;
+  expect(row()).toBeCloseTo(34, 0);
+  useSettings.getState().set({ compactList: true });
+  await settle();
+  expect(row()).toBeCloseTo(24, 0);
+  expect(layoutOf(table)?.rows[10].top).toBe(240);
+  expect(table.querySelector(".glider")!.getBoundingClientRect().height).toBeCloseTo(24, 0);
+  useSettings.getState().set({ compactList: false });
+  await settle();
+  expect(row()).toBeCloseTo(34, 0);
+  expect(layoutOf(table)?.rows[10].top).toBe(340);
+});

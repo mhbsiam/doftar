@@ -1014,6 +1014,7 @@ function AppSelect({
 type Toggle =
   | "showHidden"
   | "showCheckboxes"
+  | "compactList"
   | "gridItemInfo"
   | "searchContents"
   | "columnStats"
@@ -1139,6 +1140,7 @@ function SettingsDialog() {
           <h3>Files</h3>
           <Check k="showHidden" label="Show hidden files" />
           <Check k="showCheckboxes" label="Show selection checkboxes" />
+          <Check k="compactList" label="Use compact rows in List view" />
           <Check k="gridItemInfo" label="Show each file's size in Icons view" />
           {!ON_LINUX && <Check k="searchContents" label="Search inside files, not only names" />}
           <Check k="columnStats" label="Show min, max and missing counts in data tables" />

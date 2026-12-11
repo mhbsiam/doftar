@@ -62,6 +62,7 @@ interface SettingsStore {
   /** Searches pinned in the sidebar, oldest first. */
   savedSearches: SavedSearch[];
   showCheckboxes: boolean;
+  compactList: boolean;
   /** Read both sides after a copy or move to another drive and compare checksums. About twice as slow. */
   verifyCopies: boolean;
   /** A sideways two-finger swipe over the files goes Back and Forward. */
@@ -130,6 +131,7 @@ export const useSettings = create<SettingsStore>()(
       searchContents: false,
       savedSearches: [],
       showCheckboxes: true,
+      compactList: false,
       verifyCopies: false,
       swipeNavigation: true,
       gridItemInfo: false,
