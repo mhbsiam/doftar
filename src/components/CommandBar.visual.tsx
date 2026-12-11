@@ -135,3 +135,13 @@ test("a failed undo step stays in the history", async () => {
   expect(useHistory.getState().undo).toMatchObject([{ id: entry.id, steps: [step] }]);
   useUI.getState().closeConfirm();
 });
+
+test("the collapsed New button centers its plus icon", async () => {
+  ({ unmount } = await mount(<CommandBar />, SPLIT));
+  const button = document.querySelector<HTMLElement>(".new-btn")!;
+  const icon = button.querySelector("svg")!;
+  const b = button.getBoundingClientRect();
+  const i = icon.getBoundingClientRect();
+  expect(i.left + i.width / 2).toBeCloseTo(b.left + b.width / 2, 0);
+  expect(i.top + i.height / 2).toBeCloseTo(b.top + b.height / 2, 0);
+});
