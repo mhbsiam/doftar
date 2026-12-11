@@ -19,6 +19,7 @@ import {
 import type { FileEntry } from "../types";
 
 export const DETAILS_ROW = 34;
+export const COMPACT_DETAILS_ROW = 24;
 export const DETAILS_HEADER = 32;
 export const DETAILS_GUTTER = 36;
 export const DETAILS_GROUP_H = 36;
@@ -96,6 +97,7 @@ export function useVirtualWindow(
 ): VirtualWindow {
   const scaleSetting = useSettings((s) => s.textScale);
   const itemInfo = useSettings((s) => s.gridItemInfo);
+  const compact = useSettings((s) => !grid && s.compactList);
   const [cols, setCols] = useState(1);
   const layout = useMemo(
     () =>
@@ -103,9 +105,9 @@ export function useVirtualWindow(
         count,
         groups,
         cols,
-        grid ? { rowH: gridTileH(iconSize, itemInfo), headerH: GRID_GROUP_H, gap: GRID_GAP } : DETAILS_GEOM
+        grid ? { rowH: gridTileH(iconSize, itemInfo), headerH: GRID_GROUP_H, gap: GRID_GAP } : compact ? { ...DETAILS_GEOM, rowH: COMPACT_DETAILS_ROW } : DETAILS_GEOM
       ),
-    [count, groups, cols, grid, iconSize, itemInfo]
+    [count, groups, cols, grid, iconSize, itemInfo, compact]
   );
   const [win, setWin] = useState<VirtualWindow>(() => {
     const lastRow = Math.min(layout.rows.length, 80);

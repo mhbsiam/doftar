@@ -2359,7 +2359,7 @@ span.dhead-cell:hover {
   display: grid;
   grid-template-columns: var(--dcols);
   align-items: center;
-  height: 2.429rem;
+  height: var(--detail-row-h, 2.429rem);
   margin: 0 0.286rem;
   border-radius: var(--radius-s);
 }
@@ -2438,7 +2438,7 @@ span.dhead-cell:hover {
   top: 0;
   left: 0.286rem;
   right: 2.857rem;
-  height: 2.429rem;
+  height: var(--detail-row-h, 2.429rem);
   border-radius: var(--radius-s);
   background: var(--sel-bg);
   box-shadow: var(--shadow-sm);

@@ -30,6 +30,8 @@ import { renameDraft, setRenameDraft } from "../util/renameDraft";
 import { RenameError } from "./RenameError";
 import {
   DETAILS_HEADER,
+  DETAILS_ROW,
+  COMPACT_DETAILS_ROW,
   useRevealRenaming,
   useVirtualWindow,
 } from "../hooks/useVirtual";
@@ -143,6 +145,7 @@ export function DetailsView(props: Props) {
   }, [selectedShown, allSelected, showChecks]);
   const { sortKey, sortAsc, colWidths } = useFolderView();
   const listColumns = useSettings((s) => s.listColumns);
+  const compact = useSettings((s) => s.compactList);
   const cols = useMemo(() => shownColumns(listColumns), [listColumns]);
   // Widths while a header edge is dragged. Saved for the folder on release.
   const [dragWidths, setDragWidths] = useState<ColumnWidths | null>(null);
@@ -248,7 +251,7 @@ export function DetailsView(props: Props) {
       tabIndex={0}
       onKeyDown={onKeyDown}
       onMouseDown={onPointerDown}
-      style={{ "--dcols": gridTemplate(cols, widths), "--dcols-narrow": narrowTemplate(cols) } as CSSProperties}
+      style={{ "--detail-row-h": rem(compact ? COMPACT_DETAILS_ROW : DETAILS_ROW), "--dcols": gridTemplate(cols, widths), "--dcols-narrow": narrowTemplate(cols) } as CSSProperties}
     >
       <div
         className={`glider${gliderIndex >= 0 ? " on" : ""}${glideInstant ? " instant" : ""}`}
@@ -377,6 +380,7 @@ const DetailRow = memo(function DetailRow(props: {
   onRowMouseDown: Props["onRowMouseDown"];
 }) {
   useDateFormat();
+  const compact = useSettings((s) => s.compactList);
   const {
     entry,
     index,
@@ -425,7 +429,7 @@ const DetailRow = memo(function DetailRow(props: {
             onDoubleClick={(e) => e.stopPropagation()}
           />
         )}
-        <EntryIcon entry={entry} size={24} />
+        <EntryIcon entry={entry} size={compact ? 18 : 24} />
         {renaming ? (
           <RenameInput entry={entry} />
         ) : (
