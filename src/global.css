@@ -962,6 +962,9 @@ body > .fui-FluentProvider {
     width: 2.429rem;
     padding: 0 !important;
   }
+  .new-btn .fui-Button__icon {
+    margin: 0;
+  }
   .new-btn .lbl {
     position: absolute;
     width: 1px;
