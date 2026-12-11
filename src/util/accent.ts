@@ -71,8 +71,8 @@ export interface Accent {
 
 // Light: contrast against the window grey, so links stay readable on every surface.
 const LIGHT_GROUND = "#ececec";
-// Dark: contrast against the file area, the lightest surface for accent text.
-const DARK_GROUND = "#30343f";
+// Dark: contrast against the raised card, the lightest main surface for accent text.
+const DARK_GROUND = "#343434";
 
 const cache = new Map<string, Accent>();
 
