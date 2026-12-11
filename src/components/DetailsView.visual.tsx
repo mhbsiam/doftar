@@ -1,0 +1,22 @@
+import { afterEach, expect, test } from "vitest";
+import { DetailsView } from "./DetailsView";
+import { mount, settle, SPLIT } from "../test/mount";
+import { paneStore } from "../stores/tabs";
+import { useSettings } from "../stores/settings";
+let unmount = () => {};
+afterEach(() => { unmount(); useSettings.getState().clearFolderView("tags"); });
+test("dragging a header resizes narrow list columns and saves the width", async () => {
+  paneStore(0).getState().navigate({ kind: "tags" });
+  const noop = () => {};
+  ({ unmount } = await mount(<div className="content" style={{ height: 300 }}><DetailsView entries={[]} groups={null} scope="test" selected={new Set()} cursor={null} kbd={false} activeIndex={-1} renaming={null} showChecks={false} onCheck={noop} onCheckAll={noop} onRowClick={noop} onRowDoubleClick={noop} onRowContextMenu={noop} onRowMouseDown={noop} onHeaderClick={noop} onKeyDown={noop} onPointerDown={noop} /></div>, SPLIT));
+  const cell = [...document.querySelectorAll<HTMLElement>(".dhead-col")].find((el) => el.textContent === "Date modified")!;
+  const width = cell.getBoundingClientRect().width;
+  cell.querySelector(".dhead-resize")!.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, clientX: 200 }));
+  window.dispatchEvent(new PointerEvent("pointermove", { clientX: 240 }));
+  await settle();
+  expect(cell.getBoundingClientRect().width).toBeCloseTo(width + 40, 0);
+  window.dispatchEvent(new PointerEvent("pointerup"));
+  await settle();
+  expect(cell.getBoundingClientRect().width).toBeCloseTo(width + 40, 0);
+  expect(useSettings.getState().folderViews.tags?.colWidths?.modified).toBeGreaterThan(11.429);
+});
