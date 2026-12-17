@@ -54,6 +54,7 @@ pub enum PdfAction {
     Find { query: String, backwards: bool },
     Unlock { password: String },
     SelectAll,
+    Copy,
     /// Toolbar height in points. The document fills the window below it.
     Inset { top: f64 },
     Theme { dark: bool },
@@ -610,6 +611,14 @@ mod native {
                     refresh(n, ns);
                 }
                 PdfAction::SelectAll => unsafe { n.pdf.selectAll(None) },
+                PdfAction::Copy => {
+                    let has_text = unsafe { n.pdf.currentSelection() }
+                        .and_then(|sel| unsafe { sel.string() })
+                        .is_some_and(|s| !s.is_empty());
+                    if has_text {
+                        unsafe { n.pdf.copy(None) };
+                    }
+                }
                 PdfAction::Inset { top } => {
                     n.top = top.max(0.0);
                     if let Some(content) = ns.contentView() {

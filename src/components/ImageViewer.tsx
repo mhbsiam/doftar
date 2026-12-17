@@ -877,6 +877,7 @@ export function ImageViewer() {
       if (payload === "close_tab") guard(closeNow);
       else if (payload === "refresh") void refresh();
       else if (payload === "undo") undo();
+      else if (payload === "copy" || payload === "copy_text") document.execCommand("copy");
     });
     const unFocus = win.onFocusChanged(({ payload: focused }) => {
       if (focused) void refresh();

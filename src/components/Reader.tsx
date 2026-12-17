@@ -280,6 +280,10 @@ export function Reader() {
       if (focused && path) void load(path, true);
     });
     const unMenu = win.listen<string>("menu", ({ payload }) => {
+      if (payload === "copy" || payload === "copy_text") {
+        document.execCommand("copy");
+        return;
+      }
       const path = currentRef.current;
       // The menu bar takes the editor shortcuts (Ctrl+Z, Ctrl+A, Ctrl+[) before the editor sees them.
       if (editingRef.current && payload !== "close_tab") {

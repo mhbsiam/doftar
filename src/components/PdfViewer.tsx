@@ -60,6 +60,14 @@ export function PdfViewer() {
     const unMenu = win.listen<string>("menu", ({ payload }) => {
       if (payload === "close_tab") void win.close();
       else if (payload === "select_all") act({ do: "selectAll" });
+      else if (payload === "copy" || payload === "copy_text") {
+        const el = document.activeElement;
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+          document.execCommand("copy");
+        } else {
+          act({ do: "copy" });
+        }
+      }
     });
     return () => {
       for (const un of [unState, unMenu]) void un.then((f) => f());

@@ -566,7 +566,7 @@ export interface PdfState {
 export type PdfAction =
   | { do: "page"; index: number }
   | { do: "step"; delta: number }
-  | { do: "zoomIn" | "zoomOut" | "fit" | "actualSize" | "selectAll" | "focus" }
+  | { do: "zoomIn" | "zoomOut" | "fit" | "actualSize" | "selectAll" | "copy" | "focus" }
   | { do: "twoUp" | "thumbnails"; on: boolean }
   | { do: "find"; query: string; backwards: boolean }
   | { do: "unlock"; password: string }

@@ -336,6 +336,7 @@ export function PdfViewer() {
       });
     const unMenu = win.listen<string>("menu", ({ payload }) => {
       if (payload === "close_tab") void win.close();
+      else if (payload === "copy" || payload === "copy_text") document.execCommand("copy");
       else if (payload === "select_all") apply({ do: "selectAll" });
     });
     // Other windows reach this one through pdf_action, which lands here as an event.
@@ -523,6 +524,7 @@ export function PdfViewer() {
         break;
       // No text layer, so there is nothing to select.
       case "selectAll":
+      case "copy":
         break;
       // The toolbar is part of the flow, and the theme follows data-theme.
       case "inset":
